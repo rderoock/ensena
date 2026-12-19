@@ -44,13 +44,13 @@ a { color: var(--accent); }
 .setting { margin: 0; color: var(--muted); font-family: var(--serif); font-size: .98rem; line-height: 1.5; }
 .cast { font-size: .88rem; color: var(--muted); }
 
-/* the script: one rule per speaker, no bubbles */
-.turns { display: flex; flex-direction: column; gap: 4px; margin-top: 14px; }
-.turn { --who: var(--accent); position: relative; border-left: 4px solid var(--who); padding: 8px 4px 10px 14px; border-radius: 0 var(--r) var(--r) 0; transition: background .2s, border-color .2s; }
-.turn.right { --who: var(--accent-2); }
-.turn.speaking { background: var(--hl); }
-.who { font-size: .85rem; font-weight: 600; color: var(--who); display: flex; align-items: center; gap: 6px; }
-.line { font-family: var(--serif); font-size: 1.42rem; line-height: 1.5; letter-spacing: -.005em; font-weight: 420; }
+/* speech bubbles, as in Serambi: the second speaker sits on the right */
+.turns { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.turn { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; max-width: 92%; transition: box-shadow .2s; }
+.turn.right { align-self: flex-end; }
+.turn.speaking { box-shadow: 0 0 0 2px var(--accent); }
+.who { font-size: .85rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.line { font-family: var(--serif); font-size: 1.3rem; line-height: 1.55; letter-spacing: -.005em; font-weight: 420; }
 .w { background: none; border: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline dotted; text-decoration-color: color-mix(in oklab, var(--ink) 40%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: .22em; border-radius: 3px; }
 .w:hover { text-decoration-color: var(--accent); }
 .w:active { background: var(--hl); }
@@ -133,8 +133,8 @@ button .house { margin-right: 2px; }
 .center { text-align: center; }
 .joinbox { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 8px; }
 .joinbox .controls { margin: 8px 0; }
-.turn.me { background: var(--hl); }
-.turn.me .line { font-size: 1.25rem; }
+.turn.me { background: var(--hl); border-color: transparent; }
+.turn.me .line { font-size: 1.15rem; }
 .recast { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); font-family: var(--serif); font-size: 1.05rem; }
 .recast .sub { font-family: var(--sans); }
 .typing { display: flex; gap: 4px; padding: 14px 16px; width: fit-content; }
@@ -182,10 +182,10 @@ ol.plain { list-style: none; }
 
 /* Ask */
 .msgs { display: flex; flex-direction: column; gap: 12px; margin: 12px 0; }
-.msg { line-height: 1.5; max-width: 94%; }
+.msg { border-radius: 14px; padding: 10px 14px; max-width: 92%; line-height: 1.5; }
 .msg p { margin: 0 0 .6em; } .msg p:last-child { margin-bottom: 0; }
-.msg.me { align-self: flex-end; background: var(--accent); color: var(--bg); border-radius: 18px 18px 4px 18px; padding: 9px 15px; }
-.msg.ai { align-self: flex-start; border-left: 4px solid var(--accent); padding: 2px 4px 2px 14px; font-family: var(--serif); font-size: 1.04rem; line-height: 1.6; }
+.msg.me { align-self: flex-end; background: var(--accent); color: var(--bg); }
+.msg.ai { align-self: flex-start; background: var(--card); border: 1px solid var(--line); }
 .msg.thinking { color: var(--muted); font-style: italic; }
 .msg .w.ms { font-style: italic; color: var(--accent); }
 .chips.follow { margin: 4px 0 10px; }
