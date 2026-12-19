@@ -13,7 +13,7 @@ export default {
   contrastWith: "classroom Spanish and the Spanish of Mexico and Spain",
   voice: { locales: ["es-PA", "es-419", "es-US", "es-MX", "es-CO", "es-VE", "es-CU", "es"], nameHint: "español|spanish|castellano" },
   theme: { accent: "#12766a", accent2: "#956500" },
-  charter: { status: "model-generated", authors: ["Roberto de Roock"], orthography: "Standard Spanish spelling, with an apostrophe for common clippings such as pa' and to'", sharing: "Private for now. Contains no recordings of community speech.", notes: "Scenes and word analyses are written by a model, not by a Panamanian speaker. Slang is kept to a minimum on purpose. Origins carry a confidence label. A speaker must review this before it is used for teaching." },
+  charter: { status: "model-generated", authors: ["Roberto de Roock"], orthography: "Standard Spanish spelling, with an apostrophe for common clippings such as pa' and to'", sharing: "Public. Contains no recordings of community speech.", notes: "Scenes and word analyses are written by a model, not by a Panamanian speaker. Slang is kept to a minimum on purpose. Origins carry a confidence label. A speaker must review this before it is used for teaching." },
   askStarters: [
     "Why do Panamanians drop the s at the end of words?",
     "When do people say tú, usted or vos in Panama?",

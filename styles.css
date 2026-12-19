@@ -94,6 +94,9 @@ nav button.active svg { background: var(--hl); }
 .l-latin { --lc: #5d78a8; } .l-arabic { --lc: #8a5fb8; } .l-greek { --lc: #1f93a8; } .l-germanic { --lc: #94733a; }
 .l-french { --lc: #4a7fd0; } .l-italian { --lc: #c28a2c; } .l-portuguese { --lc: #3d9560; } .l-english { --lc: #6f7b85; }
 .l-indigenous-american { --lc: #cf5240; } .l-african { --lc: #b13a79; }
+.l-austronesian { --lc: #3d9560; } .l-sanskrit { --lc: #c28a2c; } .l-persian { --lc: #8a5fb8; } .l-tamil { --lc: #cf5240; }
+.l-dutch { --lc: #94733a; } .l-hokkien { --lc: #b13a79; } .l-cantonese { --lc: #b13a79; }
+/* any other layer a pack names gets a colour of its own from the app (layerStyle in app.js) */
 .conf { color: var(--muted); font-size: .8rem; }
 
 .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 14px; }

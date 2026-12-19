@@ -294,28 +294,37 @@ const CREDIT = [
   [/Not yet checked\./g, "Sin revisar."], [/Shared by /g, "Compartida por "], [/source not given/g, "fuente no indicada"],
 ];
 
+// Interface languages. Spanish is defined above. Another is added with registerUi (engine/ui/index.js,
+// docs/ADAPT.md): { name, strings: { "English text": "its translation" }, patterns: [[regex, replacement]], credit: [] }.
+const UI = { es: { name: "Español", strings: ES, patterns: PATTERNS, credit: CREDIT } };
+export function registerUi(code, def) { UI[code] = { patterns: [], credit: [], ...def }; seen.delete(code); }
+export const listUi = () => [["en", "English"], ...Object.entries(UI).map(([c, d]) => [c, d.name])];
+export const uiStrings = (code) => ({ ...(UI[code]?.strings || {}) });
+export const hasUi = (code) => code === "en" || !!UI[code];
+const seen = new Map();
+const knownTargets = (code) => { if (!seen.has(code)) seen.set(code, new Set(Object.values(UI[code].strings))); return seen.get(code); };
 let lang = "en";
-const SPANISH = new Set(Object.values(ES));
 const missing = new Set(), debug = typeof location !== "undefined" && new URLSearchParams(location.search).get("i18n") === "missing";
 
 export function t(s) {
-  if (lang !== "es" || !s) return s;
+  const L = UI[lang];
+  if (!L || !s) return s;
   const lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0], core = s.trim();
   if (!core) return s;
-  if (ES[core]) return lead + ES[core] + trail;
-  for (const [re, rep] of PATTERNS) if (re.test(core)) return lead + core.replace(re, rep) + trail;
+  if (L.strings[core]) return lead + L.strings[core] + trail;
+  for (const [re, rep] of L.patterns) if (re.test(core)) return lead + core.replace(re, rep) + trail;
   const sentences = core.match(/[^.!?]+[.!?]+["')]*(\s+|$)/g);
   if (sentences && sentences.length > 1 && sentences.join("") === core) {
     const out = sentences.map((x) => t(x)); if (out.some((x, i) => x !== sentences[i])) return lead + out.join("") + trail;
   }
   if (core.includes(" · ")) { const parts = core.split(" · "), out = parts.map((p) => t(p)); if (out.some((x, i) => x !== parts[i])) return lead + out.join(" · ") + trail; }
-  if (debug && /[a-z]{3}/.test(core) && !SPANISH.has(core)) missing.add(core);
+  if (debug && /[a-z]{3}/.test(core) && !knownTargets(lang).has(core)) missing.add(core);
   return s;
 }
 
 const SKIP = ".line, .w, .en, .palette, textarea, script, style, [data-lang-text], .gloss, .sheet-body h2, .chips, .said, .heard, .attempt .big, .corr";
 function translateNode(root) {
-  if (lang !== "es") return;
+  if (!UI[lang]) return;
   const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const nodes = []; while (walk.nextNode()) nodes.push(walk.currentNode);
   if (root.nodeType === 3) nodes.push(root);
@@ -323,7 +332,7 @@ function translateNode(root) {
     const el = n.parentElement; if (!el || el.closest(SKIP)) continue;
     if (el.tagName === "OPTION" && (!el.hasAttribute("value") || el.getAttribute("value") === el.textContent)) continue; // its text is its value, or it names a column
     let v = n.nodeValue;
-    if (el.closest(".credit")) { let w = v; for (const [re, rep] of CREDIT) w = w.replace(re, rep); if (w !== v) { n.nodeValue = w; continue; } }
+    if (el.closest(".credit")) { let w = v; for (const [re, rep] of UI[lang].credit) w = w.replace(re, rep); if (w !== v) { n.nodeValue = w; continue; } }
     const tv = t(v); if (tv !== v) n.nodeValue = tv;
   }
   if (root.querySelectorAll) for (const e of [root, ...root.querySelectorAll("[placeholder],[aria-label],[title]")]) {
@@ -333,10 +342,10 @@ function translateNode(root) {
 
 let observer = null, nativeConfirm = null;
 export function setLang(l) {
-  lang = l === "es" ? "es" : "en";
+  lang = UI[l] ? l : "en";
   document.documentElement.lang = lang;
   if (!nativeConfirm && typeof window !== "undefined") { nativeConfirm = window.confirm.bind(window); window.confirm = (m) => nativeConfirm(t(m)); }
-  if (lang === "es" && !observer) {
+  if (lang !== "en" && !observer) {
     observer = new MutationObserver((muts) => { for (const m of muts) for (const n of m.addedNodes) translateNode(n); });
     observer.observe(document.body, { childList: true, subtree: true });
     translateNode(document.body);

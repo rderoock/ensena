@@ -1,8 +1,8 @@
 # Enseña
 
-A phone app for learning how people really speak a language: you listen to a short scene, take its words apart, ask questions, then take part yourself. This is the Spanish edition. The first variety is **Panamanian Spanish**, written by a model and waiting for Panamanian speakers to correct it. Other Spanish varieties are added as packs (see below).
+A phone app for learning how people really speak a language: you listen to a short scene, take its words apart, ask questions, then take part yourself. One app, with a language pack for each language or variety. Two are built in: **Panamanian Spanish** (the default) and **Singapore Malay**. Both were written by a model and wait for speakers to correct them. Other languages are added as packs, with no change to the code: see [docs/ADAPT.md](docs/ADAPT.md).
 
-Enseña began as Serambi, a Singapore Malay prototype, and is also the prototype for **Enseña Común**, a learning tool for [Común](https://github.com/rderoock/comun) in which elders teach and the scenes come from the community. See [docs/ENSENA.md](docs/ENSENA.md). This repository is a copy of that code with a Spanish language layer and a new design. Fixes made in one are not yet shared with the other.
+Enseña began as Serambi, the Malay prototype, and is also the prototype for **Enseña Común**, a learning tool for [Común](https://github.com/rderoock/comun) in which elders teach and the scenes come from the community. See [docs/ENSENA.md](docs/ENSENA.md).
 
 ## What it does
 
@@ -20,7 +20,7 @@ Speakers are added under a pseudonym, choose whether to be named, and say what t
 
 ## Getting started
 
-1. Open the app's address on your phone in Chrome or Safari and add it to the home screen. This repository is private for now, so run it locally (see [docs/LOCAL.md](docs/LOCAL.md)) or publish it first.
+1. Open **https://rderoock.github.io/ensena/** on your phone in Chrome or Safari and add it to the home screen. To run it on one machine instead, see [docs/LOCAL.md](docs/LOCAL.md).
 2. In **Settings**, pick a model. The default, **On this device**, downloads a small open model once (about 1 to 2.5 GB) and runs it in the browser, with nothing leaving the phone; it needs WebGPU (recent Chrome, Edge or Safari). Or point it at a **community or local server**, or paste a Claude API key. Recording scenes needs no model.
 3. For spoken Spanish, the phone needs a Spanish voice. Panamanian (es-PA) voices are rare; the app falls back to Latin American Spanish voices. Settings shows which voices the browser can use and what to do if there are none. On Android, Brave may hide them; Chrome does not.
 
@@ -38,17 +38,24 @@ Circled question marks next to most controls explain them in plain words. The ap
 
 ## Other languages
 
-A language pack holds what the app knows about one language and one community's way of speaking it, and the rules the community set for it. For languages that models handle poorly, the pack is written by speakers and the model is switched off. See [docs/PACKS.md](docs/PACKS.md). A pack is also a plain folder of JSON and recordings that Aprende and other programs can read, with each speaker's consent attached to their scenes: [docs/PACK-FORMAT.md](docs/PACK-FORMAT.md). **Teach** exports and imports packs, and Settings opens one from a folder. A language program with ELAN files, a FLEx dictionary or a Mukurtu export can bring them in, and write training data only from what its speakers agreed to: [docs/BRING-YOUR-DATA.md](docs/BRING-YOUR-DATA.md).
+A language pack holds what the app knows about one language and one community's way of speaking it, and the rules the community set for it. For languages that models handle poorly, the pack is written by speakers and the model is switched off. **To start one:** `node local/new-pack.mjs <id> "<Language, community>"`, then follow [docs/ADAPT.md](docs/ADAPT.md), which also covers hosting a pack without forking the app, adding an interface language, and keeping a fork up to date. [docs/PACKS.md](docs/PACKS.md) describes every field.
+
+A pack is a plain folder of JSON and recordings that Aprende and other programs can read, with each speaker's consent attached to their scenes: [docs/PACK-FORMAT.md](docs/PACK-FORMAT.md). **Teach** exports and imports packs, and Settings opens one from a folder or an address. A language program with ELAN files, a FLEx dictionary or a Mukurtu export can bring them in, and write training data only from what its speakers agreed to: [docs/BRING-YOUR-DATA.md](docs/BRING-YOUR-DATA.md). Speakers can review a pack through an issue, with the **Speaker review of a pack** template.
 
 ## Limits
 
 - Daily scenes, word origins and Ask answers come from a model. They can be wrong, and origins carry a confidence label. Recorded scenes come from speakers.
 - Synthetic Spanish voices are mostly Mexican or US Latino, not Panamanian. They will not show the weak final -s or the clipped endings the scenes describe.
+- Packs are not reviewed by speakers yet. The Panamanian Spanish and Singapore Malay packs are marked model-generated, and their scenes and origins can be wrong.
 - Not yet tested: the in-browser text and speech models on a real device (only the setup screens and the no-WebGPU path were checked), a real local model, phones on a local network, and sessions with speakers other than the author.
+
+## Licence
+
+The code is AGPL-3.0, like the other Común repositories (`LICENSE`). A pack carries its own terms in its charter (`sharing`). The two built-in packs are public and contain no recordings. Fonts in `fonts/` are Atkinson Hyperlegible Next and Literata, under the SIL Open Font License.
 
 ## Plan
 
-1. Have Panamanian speakers read the pack, correct what is wrong, and record scenes. Nothing in it is checked yet.
+1. Have Panamanian and Singapore Malay speakers read their packs, correct what is wrong, and record scenes. Nothing in them is checked yet.
 2. Compare a local model with the Claude API (`local/check-model.mjs`).
 3. Fill in a real pack with a partner community and fix what the template gets wrong.
 4. Ground word origins in a source the community trusts instead of the model's memory.
@@ -56,4 +63,4 @@ A language pack holds what the app knows about one language and one community's 
 
 ## For developers
 
-Static site, no build step: plain ES modules served as files. `lang/` holds the language packs (a base language plus a variety layer, joined by `lang/compose.js`, registered in `lang/index.js`). `engine/` holds the model providers (Claude API or any OpenAI-compatible server), the prompts, and on-device storage (IndexedDB for recordings). `local/` holds the local server and the checking scripts. `relay/` holds the small Cloudflare Worker used for remote pilots.
+Static site, no build step: plain ES modules served as files. `lang/` holds the built-in language packs (a base language plus a variety layer, joined by `lang/compose.js`, registered in `lang/index.js`); `packs/` holds the same packs as plain data, and any pack folder can be opened from an address. `engine/ui/` holds interface languages. `engine/` holds the model providers (Claude API or any OpenAI-compatible server), the prompts, and on-device storage (IndexedDB for recordings). `local/` holds the local server and the checking scripts. `relay/` holds the small Cloudflare Worker used for remote pilots.

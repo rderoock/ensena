@@ -4,7 +4,7 @@ import { PACKS } from "../lang/index.js";
 import { packFromData } from "../lang/pack-data.js";
 import { deepStrictEqual } from "node:assert";
 let bad = 0;
-for (const id of ["es-pa"]) {
+for (const id of ["es-pa", "ms-sg"]) {
   const dir = `packs/${id}`, m = JSON.parse(readFileSync(`${dir}/pack.json`, "utf8"));
   const read = (p) => JSON.parse(readFileSync(`${dir}/${p}`, "utf8"));
   const built = await PACKS[id].load(), data = packFromData(m, { samples: m.samples.map(read), scenes: m.scenes.map(read) });

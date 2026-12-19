@@ -5,6 +5,7 @@ import { compose } from "./compose.js";
 import { loadDataPack } from "./pack-data.js";
 
 export const PACKS = {
+  "ms-sg": { label: "Singapore Malay", load: async () => compose((await import("./ms/base.js")).default, (await import("./ms/sg/index.js")).default) },
   "es-pa": { label: "Panamanian Spanish", load: async () => compose((await import("./es/base.js")).default, (await import("./es/pa/index.js")).default) },
   "_template": { label: "Template", load: async () => compose((await import("./_template/base.js")).default, (await import("./_template/variety/index.js")).default) },
 };

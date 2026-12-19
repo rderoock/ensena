@@ -7,7 +7,8 @@ import { STT_MODELS, DEFAULT_STT_MODEL, sttRoute, sttSource, loadDeviceAsr, tran
 import { initTeach } from "./teach.js";
 import { initAsk } from "./ask.js";
 import { LEVELS, SCENES_PER_LEVEL, levelOf } from "./engine/levels.js";
-import { setLang } from "./engine/i18n.js";
+import { setLang, listUi, hasUi } from "./engine/i18n.js";
+import "./engine/ui/index.js";
 import { tip } from "./engine/tips.js";
 
 const PACK = await loadPack();
@@ -54,7 +55,7 @@ const state = {
     state.view = q.get("view") || "teach";
   }
 }
-if (uiLang() === "es") setLang("es");
+if (uiLang() !== "en") setLang(uiLang());
 if (packError) setTimeout(() => toast(packError, 9000), 600);
 const configured = () => { const p = PROVIDERS[state.settings.provider]; return p?.ready ? p.ready(state.settings) : (!p?.needsKey || !!state.settings.apiKey); };
 
@@ -145,6 +146,16 @@ function speakSeq(lines, onLine) {
   });
 }
 function highlightTurn(i) { document.querySelectorAll(".turn[data-i]").forEach((el) => el.classList.toggle("speaking", Number(el.dataset.i) === i)); }
+
+// ---------- origin layers ----------
+// Layers the stylesheet knows have a colour there. A pack can name any others; each gets a steady colour from its name.
+const KNOWN_LAYERS = new Set(["latin", "arabic", "greek", "germanic", "french", "italian", "portuguese", "english", "indigenous american", "african", "austronesian", "sanskrit", "persian", "tamil", "dutch", "hokkien", "cantonese", "other", "unknown"]);
+function layerStyle(layer) {
+  const l = String(layer).toLowerCase();
+  if (KNOWN_LAYERS.has(l)) return "";
+  let h = 0; for (const c of l) h = (h * 31 + c.charCodeAt(0)) % 360;
+  return ` style="--lc: hsl(${h} 45% 48%)"`;
+}
 
 // ---------- tokenising ----------
 function tokenize(text) {
@@ -461,7 +472,7 @@ function renderAtlas() {
     const o = e.origin || {};
     const layer = esc(o.layer || "Unknown");
     return `<details class="root">
-      <summary><span class="r">${esc(e.root)}</span><span class="meta">${e.uses ? `<span class="used">used ${e.uses}×</span>` : ""}<span class="layer l-${layer.toLowerCase().replace(/\s+/g, "-")}">${layer}</span></span></summary>
+      <summary><span class="r">${esc(e.root)}</span><span class="meta">${e.uses ? `<span class="used">used ${e.uses}×</span>` : ""}<span class="layer l-${layer.toLowerCase().replace(/\s+/g, "-")}"${layerStyle(layer)}>${layer}</span></span></summary>
       ${o.detail ? `<p class="origin">${esc(o.detail)} <span class="conf">${esc(o.confidence || "")} confidence</span></p>` : ""}
       <h4>Forms you've met</h4><ul>${forms}</ul>
       <h4>Where you met it</h4><ul class="ctx">${ctx}</ul>
@@ -481,7 +492,7 @@ function renderSettings() {
   const opts = Object.entries(PROVIDERS).map(([k, v]) => `<option value="${k}" ${k === st.provider ? "selected" : ""}>${esc(v.label)}</option>`).join("");
   const ui = uiLang();
   return `<h1>Settings</h1>
-    <label>Language of the app ${tip("Changes the app's buttons and instructions. Scenes and word notes stay in the language they were written in.")} <select id="uiLang"><option value="en" ${ui === "en" ? "selected" : ""}>English</option><option value="es" ${ui === "es" ? "selected" : ""}>Español</option></select></label>
+    <label>Language of the app ${tip("Changes the app's buttons and instructions. Scenes and word notes stay in the language they were written in.")} <select id="uiLang">${listUi().map(([c, n]) => `<option value="${esc(c)}" ${ui === c ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></label>
     <p class="sub">Language: ${esc(PACK.name)} (${esc(PACK.baseName)} base with a ${esc(PACK.shortName)} layer)</p>
     ${listPacks().length > 1 || PACK.fromData ? `<label>Language pack ${tip("A language pack is one community's language material and its rules. Built-in packs are listed here. A pack from a folder is shown as the current one.")} <select id="packPick">${PACK.fromData ? `<option value="" selected>${esc(PACK.name)} (from a folder)</option>` : ""}${listPacks().map((p) => `<option value="${esc(p.id)}" ${!PACK.fromData && p.id === `${PACK.base}-${PACK.variety}` ? "selected" : ""}>${esc(p.label)}</option>`).join("")}</select></label>` : ""}
     <label>Open a language pack from a folder ${tip("A pack can be a folder of files on your community's server or drive. Type its address, such as packs/es-pa/ or https://example.org/packs/wsh/. The app reads it and nothing else changes on this device.")} <input id="packRef" autocomplete="off" placeholder="packs/es-pa/" value="${PACK.fromData ? esc(PACK.fromData.replace(new URL("./", location.href.split("?")[0]).href, "")) : ""}"></label>
@@ -573,7 +584,7 @@ function openSheet(info, surface, ctx) {
       </section>
       ${info.grammar ? `<section><h4>Grammar</h4><p>${esc(info.grammar)}</p></section>` : ""}
       <section><h4>Origin</h4>
-        <p><span class="layer l-${layer.toLowerCase().replace(/\s+/g, "-")}">${layer}</span> ${esc(o.detail || "")} ${o.confidence ? `<span class="conf">${esc(o.confidence)} confidence</span>` : ""}</p>
+        <p><span class="layer l-${layer.toLowerCase().replace(/\s+/g, "-")}"${layerStyle(layer)}>${layer}</span> ${esc(o.detail || "")} ${o.confidence ? `<span class="conf">${esc(o.confidence)} confidence</span>` : ""}</p>
       </section>
       ${info.social ? `<section><h4>What it signals</h4><p>${esc(info.social)}</p></section>` : ""}
       ${info.variety ? `<section class="variety"><h4>In ${esc(PACK.shortName)}</h4><p>${esc(info.variety)}</p></section>` : ""}
@@ -684,7 +695,7 @@ function showWorking(msg) {
   el.innerHTML = `${HOUSE}<span>${esc(msg || (n > 1 ? "Working…" : [...state.pending][0].startsWith("g:") ? "Looking at the grammar…" : "Looking it up…"))}</span>`;
   el.classList.add("open");
 }
-function uiLang() { return state.settings.uiLang || ((navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en"); }
+function uiLang() { const l = state.settings.uiLang || (navigator.language || "").toLowerCase().split("-")[0]; return hasUi(l) ? l : "en"; }
 let toastTimer;
 function toast(msg, ms = 4000) {
   const el = $("#toast");
@@ -913,7 +924,7 @@ document.addEventListener("change", (ev) => {
   if (ev.target.id === "uiLang") {
     state.settings = { ...state.settings, uiLang: ev.target.value }; save(KEY.settings, state.settings);
     if (ev.target.value === "en") return location.reload();
-    setLang("es"); return render();
+    setLang(ev.target.value); return render();
   }
   if (ev.target.id === "model" && state.settings.provider === "browser") { state.settings = { ...state.settings, model: ev.target.value }; return render(); }
 });
