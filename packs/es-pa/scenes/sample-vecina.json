@@ -1,0 +1,405 @@
+{
+ "id": "sample-vecina",
+ "date": "sample",
+ "title": "Buenas, doña",
+ "setting": "A street in a Panama City neighbourhood, mid-morning. A young woman meets an older neighbour on her way to the shop.",
+ "tier": "first words",
+ "level": 1,
+ "speakers": [
+  {
+   "id": "A",
+   "name": "Doña Mireya",
+   "role": "neighbour, sixties",
+   "gender": "female"
+  },
+  {
+   "id": "B",
+   "name": "Karina",
+   "role": "neighbour, twenties",
+   "gender": "female"
+  }
+ ],
+ "turns": [
+  {
+   "speaker": "B",
+   "text": "Buenas, doña.",
+   "translation": "Morning, ma'am.",
+   "grammar": {
+    "pattern": "Clipped greeting plus a title",
+    "notes": [
+     "Buenas is short for buenos días or buenas tardes. Speakers use the short form at any hour, which is why it fits a greeting on the street.",
+     "Doña goes before a woman's first name or stands alone for an older woman you respect. It marks age and respect, not marriage."
+    ]
+   }
+  },
+  {
+   "speaker": "A",
+   "text": "Buenas, mija. ¿Cómo amaneciste?",
+   "translation": "Morning, dear. How did you wake up?",
+   "grammar": {
+    "pattern": "Greeting, pet name, then a question in the past tense",
+    "notes": [
+     "Mija is mi hija run together: 'my daughter'. Older women use it for younger women they are fond of, related or not.",
+     "Amaneciste is past tense because the waking up already happened. English asks 'how are you'; this asks how the night went."
+    ]
+   }
+  },
+  {
+   "speaker": "B",
+   "text": "Bien, doña. ¿Y usted?",
+   "translation": "Fine, ma'am. And you?",
+   "grammar": {
+    "pattern": "Short answer, then the same question turned back",
+    "notes": [
+     "Y usted? is a full question with the rest left out, because the first speaker's question already supplies it.",
+     "Usted is the respectful 'you'. A young person uses it with an older neighbour, and the older one answers with tú or the pet name."
+    ]
+   }
+  },
+  {
+   "speaker": "A",
+   "text": "Aquí, gracias a Dios. ¿Pa' dónde vas?",
+   "translation": "Here, thank God. Where are you headed?",
+   "grammar": {
+    "pattern": "Fixed reply, then a question with a clipped preposition",
+    "notes": [
+     "Aquí is a complete answer: 'here, getting by'. Gracias a Dios is added to almost any good report.",
+     "Pa' is para with its end dropped. Spelling it with an apostrophe shows the cut; speakers say it as one syllable.",
+     "Vas is the tú form of ir. The older woman uses tú with the younger one."
+    ]
+   }
+  },
+  {
+   "speaker": "B",
+   "text": "Pa' la tienda. ¿Necesita algo?",
+   "translation": "To the shop. Do you need anything?",
+   "grammar": {
+    "pattern": "Answer that reuses the question's frame, then an offer",
+    "notes": [
+     "The reply repeats pa' and swaps the place in for dónde.",
+     "Necesita is the usted form: the young woman stays respectful while offering help."
+    ]
+   }
+  },
+  {
+   "speaker": "A",
+   "text": "No, mija, gracias. Cuídate.",
+   "translation": "No, dear, thanks. Take care.",
+   "grammar": {
+    "pattern": "Refusal softened with thanks, then a command",
+    "notes": [
+     "Cuídate is a command with the pronoun attached: 'look after yourself'. It is a warm send-off, not an order.",
+     "Putting mija in the middle of the refusal keeps it kind."
+    ]
+   }
+  },
+  {
+   "speaker": "B",
+   "text": "Igualmente. Chao, doña.",
+   "translation": "You too. Bye, ma'am.",
+   "grammar": {
+    "pattern": "Fixed reply, then a goodbye plus a title",
+    "notes": [
+     "Igualmente is the stock answer to a good wish: 'likewise'.",
+     "Chao is an everyday goodbye; ending on doña closes the exchange as it opened."
+    ]
+   }
+  }
+ ],
+ "words": {
+  "buenas": {
+   "root": "bueno",
+   "affixes": [],
+   "formation": "Feminine plural of bueno, left over from buenas tardes or buenas noches.",
+   "gloss": "hello, good day",
+   "origin": {
+    "layer": "Latin",
+    "detail": "bonus 'good'",
+    "confidence": "high"
+   },
+   "social": "The short greeting works at any time of day and is polite to anyone.",
+   "variety": "In much of Panama a final -s is weakened to an h-sound or lost, so this can sound like 'buenah' or 'buena'."
+  },
+  "doña": {
+   "root": "doña",
+   "affixes": [],
+   "formation": "",
+   "gloss": "title for a respected older woman",
+   "origin": {
+    "layer": "Latin",
+    "detail": "domina 'lady, mistress'",
+    "confidence": "high"
+   },
+   "social": "Used with or without a first name. Leaving it out to an older neighbour sounds cold."
+  },
+  "mija": {
+   "root": "hija",
+   "affixes": [],
+   "formation": "Contraction of mi hija 'my daughter'.",
+   "gloss": "dear, love (to a younger woman)",
+   "origin": {
+    "layer": "Latin",
+    "detail": "filia 'daughter', via hija",
+    "confidence": "high"
+   },
+   "social": "An older woman's pet name for a younger one. The male form is mijo."
+  },
+  "cómo": {
+   "root": "cómo",
+   "affixes": [],
+   "formation": "",
+   "gloss": "how",
+   "origin": {
+    "layer": "Latin",
+    "detail": "quomodo 'in what way'",
+    "confidence": "high"
+   },
+   "social": ""
+  },
+  "amaneciste": {
+   "root": "amanecer",
+   "affixes": [
+    "-iste"
+   ],
+   "formation": "Verb amanecer 'to dawn, wake up' in the tú past tense.",
+   "gloss": "you woke up, you started the day",
+   "origin": {
+    "layer": "Latin",
+    "detail": "from manere 'to remain' by way of mañana, with a-",
+    "confidence": "low"
+   },
+   "social": "Asking how someone amaneció is a morning courtesy in much of Latin America."
+  },
+  "bien": {
+   "root": "bien",
+   "affixes": [],
+   "formation": "",
+   "gloss": "well, fine",
+   "origin": {
+    "layer": "Latin",
+    "detail": "bene 'well'",
+    "confidence": "high"
+   },
+   "social": ""
+  },
+  "y": {
+   "root": "y",
+   "affixes": [],
+   "formation": "",
+   "gloss": "and",
+   "origin": {
+    "layer": "Latin",
+    "detail": "et 'and'",
+    "confidence": "high"
+   },
+   "social": ""
+  },
+  "usted": {
+   "root": "usted",
+   "affixes": [],
+   "formation": "Worn down from vuestra merced 'your grace'.",
+   "gloss": "you (respectful)",
+   "origin": {
+    "layer": "Latin",
+    "detail": "vostra mercede 'your grace'",
+    "confidence": "high"
+   },
+   "social": "Marks respect or distance. Panamanians use it with elders, with strangers and in service talk.",
+   "variety": "The final -d is often dropped in speech, so it sounds like 'usté'."
+  },
+  "aquí": {
+   "root": "aquí",
+   "affixes": [],
+   "formation": "",
+   "gloss": "here",
+   "origin": {
+    "layer": "Latin",
+    "detail": "eccum hic 'behold, here'",
+    "confidence": "medium"
+   },
+   "social": "As an answer to 'how are you' it means 'here, getting by'."
+  },
+  "gracias": {
+   "root": "gracias",
+   "affixes": [],
+   "formation": "",
+   "gloss": "thanks",
+   "origin": {
+    "layer": "Latin",
+    "detail": "gratia 'favour, thanks'",
+    "confidence": "high"
+   },
+   "social": "",
+   "variety": "The final -s is often weak in Panamanian speech, like the -s in buenas."
+  },
+  "a": {
+   "root": "a",
+   "affixes": [],
+   "formation": "",
+   "gloss": "to; here, part of a fixed phrase",
+   "origin": {
+    "layer": "Latin",
+    "detail": "ad 'to'",
+    "confidence": "high"
+   },
+   "social": ""
+  },
+  "dios": {
+   "root": "dios",
+   "affixes": [],
+   "formation": "",
+   "gloss": "God",
+   "origin": {
+    "layer": "Latin",
+    "detail": "deus 'god'",
+    "confidence": "high"
+   },
+   "social": "Gracias a Dios is added to a good report in everyday talk without implying a sermon."
+  },
+  "pa'": {
+   "root": "para",
+   "affixes": [],
+   "formation": "Spoken clipping of para.",
+   "gloss": "to, toward, for",
+   "origin": {
+    "layer": "Latin",
+    "detail": "para from pro ad",
+    "confidence": "medium"
+   },
+   "social": "Everyday speech and casual writing. In formal writing, para.",
+   "variety": "Clipped forms like pa' and to' (todo) are heard across Latin America, and they are especially frequent in Panamanian speech."
+  },
+  "dónde": {
+   "root": "dónde",
+   "affixes": [],
+   "formation": "",
+   "gloss": "where",
+   "origin": {
+    "layer": "Latin",
+    "detail": "de unde 'from where'",
+    "confidence": "medium"
+   },
+   "social": ""
+  },
+  "vas": {
+   "root": "ir",
+   "affixes": [],
+   "formation": "Irregular tú form of ir 'to go'.",
+   "gloss": "you go",
+   "origin": {
+    "layer": "Latin",
+    "detail": "vadere 'to go', for this form",
+    "confidence": "medium"
+   },
+   "social": ""
+  },
+  "la": {
+   "root": "la",
+   "affixes": [],
+   "formation": "",
+   "gloss": "the (feminine)",
+   "origin": {
+    "layer": "Latin",
+    "detail": "illa 'that (one)'",
+    "confidence": "high"
+   },
+   "social": ""
+  },
+  "tienda": {
+   "root": "tienda",
+   "affixes": [],
+   "formation": "",
+   "gloss": "shop",
+   "origin": {
+    "layer": "Latin",
+    "detail": "often traced to tendere 'to stretch', as in a stretched tent",
+    "confidence": "medium"
+   },
+   "social": "The corner shop is the place for small errands."
+  },
+  "necesita": {
+   "root": "necesitar",
+   "affixes": [],
+   "formation": "The usted form of necesitar 'to need'.",
+   "gloss": "you need (respectful)",
+   "origin": {
+    "layer": "Latin",
+    "detail": "necessitas 'need'",
+    "confidence": "high"
+   },
+   "social": "The verb form carries the respect: it is the third person, used to address one person politely."
+  },
+  "algo": {
+   "root": "algo",
+   "affixes": [],
+   "formation": "",
+   "gloss": "something",
+   "origin": {
+    "layer": "Latin",
+    "detail": "aliquod 'some, something'",
+    "confidence": "medium"
+   },
+   "social": ""
+  },
+  "no": {
+   "root": "no",
+   "affixes": [],
+   "formation": "",
+   "gloss": "no",
+   "origin": {
+    "layer": "Latin",
+    "detail": "non 'not'",
+    "confidence": "high"
+   },
+   "social": ""
+  },
+  "cuídate": {
+   "root": "cuidar",
+   "affixes": [],
+   "formation": "Command form cuida 'look after' with te 'yourself' attached.",
+   "gloss": "take care",
+   "origin": {
+    "layer": "Latin",
+    "detail": "cogitare 'to think', by way of an older cuidar 'to care'",
+    "confidence": "medium"
+   },
+   "social": "A warm send-off between neighbours and family."
+  },
+  "igualmente": {
+   "root": "igual",
+   "affixes": [
+    "-mente"
+   ],
+   "formation": "igual 'equal' + -mente 'in the manner of'.",
+   "gloss": "likewise, you too",
+   "origin": {
+    "layer": "Latin",
+    "detail": "aequalis 'equal' + mente 'mind, manner'",
+    "confidence": "high"
+   },
+   "social": "The stock reply to a good wish."
+  },
+  "chao": {
+   "root": "chao",
+   "affixes": [],
+   "formation": "",
+   "gloss": "bye",
+   "origin": {
+    "layer": "Italian",
+    "detail": "ciao",
+    "confidence": "high"
+   },
+   "social": "Casual and friendly. Used with older people too, as here with doña."
+  }
+ },
+ "curiosity": {
+  "title": "Who gets 'usted' and who gets 'tú'",
+  "body": "In this scene Karina says usted to Doña Mireya, and Doña Mireya answers with tú forms (vas, cuídate). The pair is unequal on purpose. The younger person shows respect with usted, and the older one shows closeness with tú and the pet name mija. Neither choice is a rule of grammar. Each one tells the other person where the speaker places her. Panamanians commonly use usted with elders and strangers, and it changes over time, so a young person who gets 'tú, mi hija' from an older neighbour is being invited closer."
+ },
+ "target_roots": [
+  "bueno",
+  "hija",
+  "usted",
+  "igual"
+ ]
+}

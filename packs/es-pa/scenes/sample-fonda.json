@@ -1,0 +1,602 @@
+{
+ "id": "sample-fonda",
+ "date": "sample",
+ "title": "Almuerzo en la fonda",
+ "setting": "A small lunch place in Panama City at midday. The owner serves a regular customer.",
+ "tier": "transactional",
+ "level": 2,
+ "speakers": [
+  {
+   "id": "A",
+   "name": "Señora Rosa",
+   "role": "owner of the fonda, fifties",
+   "gender": "female"
+  },
+  {
+   "id": "B",
+   "name": "Luis",
+   "role": "customer, thirties",
+   "gender": "male"
+  }
+ ],
+ "turns": [
+  {
+   "speaker": "A",
+   "text": "Buenas tardes. ¿Qué le sirvo?",
+   "translation": "Good afternoon. What can I serve you?"
+  },
+  {
+   "speaker": "B",
+   "text": "Buenas. ¿Qué hay hoy?",
+   "translation": "Afternoon. What is there today?"
+  },
+  {
+   "speaker": "A",
+   "text": "Hay sancocho, arroz con pollo y pescado frito.",
+   "translation": "There's sancocho, chicken and rice, and fried fish."
+  },
+  {
+   "speaker": "B",
+   "text": "Deme un sancocho y un jugo de maracuyá, por favor.",
+   "translation": "Give me a sancocho and a passion fruit juice, please."
+  },
+  {
+   "speaker": "A",
+   "text": "¿Para comer aquí o para llevar?",
+   "translation": "To eat here or to take away?"
+  },
+  {
+   "speaker": "B",
+   "text": "Aquí. ¿Cuánto es?",
+   "translation": "Here. How much is it?"
+  },
+  {
+   "speaker": "A",
+   "text": "Son cuatro con cincuenta.",
+   "translation": "That's four fifty."
+  },
+  {
+   "speaker": "B",
+   "text": "Tome, cinco.",
+   "translation": "Here, five."
+  },
+  {
+   "speaker": "A",
+   "text": "Su vuelto, mi amor. Siéntese, que ya se lo llevo.",
+   "translation": "Your change, love. Have a seat, I'll bring it right over."
+  }
+ ],
+ "words": {
+  "buenas": {
+   "root": "bueno",
+   "affixes": [],
+   "formation": "Feminine plural of bueno, left over from buenas tardes or buenas noches.",
+   "gloss": "hello, good day",
+   "origin": {
+    "layer": "Latin",
+    "detail": "bonus 'good'",
+    "confidence": "high"
+   },
+   "social": "The short greeting works at any time of day and is polite to anyone.",
+   "variety": "In much of Panama a final -s is weakened to an h-sound or lost, so this can sound like 'buenah' or 'buena'."
+  },
+  "tardes": {
+   "root": "tarde",
+   "affixes": [],
+   "formation": "Plural, as in the fixed greeting buenas tardes.",
+   "gloss": "afternoon",
+   "origin": {
+    "layer": "Latin",
+    "detail": "tarde 'late'",
+    "confidence": "high"
+   },
+   "social": "Buenas tardes is the greeting after midday."
+  },
+  "qué": {
+   "root": "qué",
+   "affixes": [],
+   "formation": "",
+   "gloss": "what",
+   "origin": {
+    "layer": "Latin",
+    "detail": "quid 'what'",
+    "confidence": "high"
+   },
+   "social": ""
+  },
+  "le": {
+   "root": "le",
+   "affixes": [],
+   "formation": "Object pronoun that stands for usted here.",
+   "gloss": "to you (respectful)",
+   "origin": {
+    "layer": "Latin",
+    "detail": "illi 'to him, to her'",
+    "confidence": "high"
+   },
+   "social": "Le shows she is addressing him politely, as a service worker does."
+  },
+  "sirvo": {
+   "root": "servir",
+   "affixes": [],
+   "formation": "First person of servir 'to serve'.",
+   "gloss": "I serve",
+   "origin": {
+    "layer": "Latin",
+    "detail": "servire 'to serve'",
+    "confidence": "high"
+   },
+   "social": "¿Qué le sirvo? is the usual question from the person behind the counter."
+  },
+  "hay": {
+   "root": "haber",
+   "affixes": [],
+   "formation": "Impersonal form of haber meaning 'there is, there are'.",
+   "gloss": "there is, there are",
+   "origin": {
+    "layer": "Latin",
+    "detail": "habere 'to have'",
+    "confidence": "high"
+   },
+   "social": ""
+  },
+  "hoy": {
+   "root": "hoy",
+   "affixes": [],
+   "formation": "",
+   "gloss": "today",
+   "origin": {
+    "layer": "Latin",
+    "detail": "hodie 'today'",
+    "confidence": "high"
+   },
+   "social": ""
+  },
+  "sancocho": {
+   "root": "sancocho",
+   "affixes": [],
+   "formation": "",
+   "gloss": "a soup of meat, root vegetables and herbs",
+   "origin": {
+    "layer": "Unknown",
+    "detail": "possibly from sancochar 'to parboil'",
+    "confidence": "low"
+   },
+   "social": "A dish with versions across Latin America and the Caribbean. In Panama it is often chicken.",
+   "variety": "Panamanian sancocho is a national dish. The recipe differs by region and household."
+  },
+  "arroz": {
+   "root": "arroz",
+   "affixes": [],
+   "formation": "",
+   "gloss": "rice",
+   "origin": {
+    "layer": "Arabic",
+    "detail": "ar-ruzz 'the rice'",
+    "confidence": "high"
+   },
+   "social": ""
+  },
+  "con": {
+   "root": "con",
+   "affixes": [],
+   "formation": "",
+   "gloss": "with",
+   "origin": {
+    "layer": "Latin",
+    "detail": "cum 'with'",
+    "confidence": "high"
+   },
+   "social": ""
+  },
+  "pollo": {
+   "root": "pollo",
+   "affixes": [],
+   "formation": "",
+   "gloss": "chicken",
+   "origin": {
+    "layer": "Latin",
+    "detail": "pullus 'young animal, chick'",
+    "confidence": "high"
+   },
+   "social": ""
+  },
+  "pescado": {
+   "root": "pescado",
+   "affixes": [],
+   "formation": "Past participle of pescar 'to fish', used as a noun.",
+   "gloss": "fish (as food)",
+   "origin": {
+    "layer": "Latin",
+    "detail": "piscatus from piscis 'fish'",
+    "confidence": "high"
+   },
+   "social": "Pez is the live animal and pescado is the fish on the plate."
+  },
+  "frito": {
+   "root": "frito",
+   "affixes": [],
+   "formation": "Irregular participle of freír 'to fry'.",
+   "gloss": "fried",
+   "origin": {
+    "layer": "Latin",
+    "detail": "frictus from frigere 'to fry'",
+    "confidence": "high"
+   },
+   "social": ""
+  },
+  "deme": {
+   "root": "dar",
+   "affixes": [],
+   "formation": "Respectful command dé plus me 'to me', written as one word.",
+   "gloss": "give me",
+   "origin": {
+    "layer": "Latin",
+    "detail": "dare 'to give'",
+    "confidence": "high"
+   },
+   "social": "Deme is a normal order at a counter with usted. With por favor it is polite, and without it, curt."
+  },
+  "un": {
+   "root": "uno",
+   "affixes": [],
+   "formation": "Short form before a masculine noun.",
+   "gloss": "a, one",
+   "origin": {
+    "layer": "Latin",
+    "detail": "unus 'one'",
+    "confidence": "high"
+   },
+   "social": ""
+  },
+  "jugo": {
+   "root": "jugo",
+   "affixes": [],
+   "formation": "",
+   "gloss": "juice",
+   "origin": {
+    "layer": "Latin",
+    "detail": "sucus 'juice'",
+    "confidence": "high"
+   },
+   "social": "",
+   "variety": "Jugo is common in Latin America, while Spain mostly says zumo."
+  },
+  "maracuyá": {
+   "root": "maracuyá",
+   "affixes": [],
+   "formation": "",
+   "gloss": "passion fruit",
+   "origin": {
+    "layer": "Indigenous American",
+    "detail": "from a Tupi-Guarani word, by way of Portuguese maracujá",
+    "confidence": "medium"
+   },
+   "social": ""
+  },
+  "por": {
+   "root": "por",
+   "affixes": [],
+   "formation": "",
+   "gloss": "for, by",
+   "origin": {
+    "layer": "Latin",
+    "detail": "pro 'for'",
+    "confidence": "high"
+   },
+   "social": ""
+  },
+  "favor": {
+   "root": "favor",
+   "affixes": [],
+   "formation": "",
+   "gloss": "favour",
+   "origin": {
+    "layer": "Latin",
+    "detail": "favor 'goodwill'",
+    "confidence": "high"
+   },
+   "social": "Por favor is one unit: 'please'."
+  },
+  "para": {
+   "root": "para",
+   "affixes": [],
+   "formation": "",
+   "gloss": "for, in order to",
+   "origin": {
+    "layer": "Latin",
+    "detail": "pro ad",
+    "confidence": "medium"
+   },
+   "social": "Spoken as pa' in casual talk."
+  },
+  "comer": {
+   "root": "comer",
+   "affixes": [],
+   "formation": "",
+   "gloss": "to eat",
+   "origin": {
+    "layer": "Latin",
+    "detail": "comedere 'to eat up'",
+    "confidence": "high"
+   },
+   "social": ""
+  },
+  "aquí": {
+   "root": "aquí",
+   "affixes": [],
+   "formation": "",
+   "gloss": "here",
+   "origin": {
+    "layer": "Latin",
+    "detail": "eccum hic 'behold, here'",
+    "confidence": "medium"
+   },
+   "social": "As an answer to 'how are you' it means 'here, getting by'."
+  },
+  "y": {
+   "root": "y",
+   "affixes": [],
+   "formation": "",
+   "gloss": "and",
+   "origin": {
+    "layer": "Latin",
+    "detail": "et 'and'",
+    "confidence": "high"
+   },
+   "social": ""
+  },
+  "de": {
+   "root": "de",
+   "affixes": [],
+   "formation": "",
+   "gloss": "of, from",
+   "origin": {
+    "layer": "Latin",
+    "detail": "de 'from, of'",
+    "confidence": "high"
+   },
+   "social": "Jugo de maracuyá names the flavour: 'juice of passion fruit'. Spanish has no noun-noun compound here."
+  },
+  "o": {
+   "root": "o",
+   "affixes": [],
+   "formation": "",
+   "gloss": "or",
+   "origin": {
+    "layer": "Latin",
+    "detail": "aut 'or'",
+    "confidence": "high"
+   },
+   "social": ""
+  },
+  "llevar": {
+   "root": "llevar",
+   "affixes": [],
+   "formation": "",
+   "gloss": "to take, to carry",
+   "origin": {
+    "layer": "Latin",
+    "detail": "levare 'to lift'",
+    "confidence": "medium"
+   },
+   "social": "Para llevar is the standard way to say 'takeaway'."
+  },
+  "cuánto": {
+   "root": "cuánto",
+   "affixes": [],
+   "formation": "",
+   "gloss": "how much",
+   "origin": {
+    "layer": "Latin",
+    "detail": "quantus 'how great'",
+    "confidence": "high"
+   },
+   "social": ""
+  },
+  "es": {
+   "root": "ser",
+   "affixes": [],
+   "formation": "Third person of ser 'to be'.",
+   "gloss": "is",
+   "origin": {
+    "layer": "Latin",
+    "detail": "est 'is'",
+    "confidence": "high"
+   },
+   "social": ""
+  },
+  "son": {
+   "root": "ser",
+   "affixes": [],
+   "formation": "Third person plural of ser 'to be'.",
+   "gloss": "are",
+   "origin": {
+    "layer": "Latin",
+    "detail": "sunt 'they are'",
+    "confidence": "high"
+   },
+   "social": "Prices take son because the dollars are plural: 'they are four fifty'."
+  },
+  "cuatro": {
+   "root": "cuatro",
+   "affixes": [],
+   "formation": "",
+   "gloss": "four",
+   "origin": {
+    "layer": "Latin",
+    "detail": "quattuor 'four'",
+    "confidence": "high"
+   },
+   "social": ""
+  },
+  "cincuenta": {
+   "root": "cincuenta",
+   "affixes": [],
+   "formation": "cinco 'five' + -enta 'tens'.",
+   "gloss": "fifty",
+   "origin": {
+    "layer": "Latin",
+    "detail": "quinquaginta 'fifty'",
+    "confidence": "high"
+   },
+   "social": "Con links dollars to cents: cuatro con cincuenta is $4.50.",
+   "variety": "Panama uses US dollars alongside its own coin, the balboa, so prices are quoted as dollars and cents."
+  },
+  "tome": {
+   "root": "tomar",
+   "affixes": [],
+   "formation": "Respectful command of tomar 'to take'.",
+   "gloss": "here, take it",
+   "origin": {
+    "layer": "Unknown",
+    "detail": "uncertain",
+    "confidence": "low"
+   },
+   "social": "Handing over money, you say tome as you pass it across. Between friends it would be toma."
+  },
+  "cinco": {
+   "root": "cinco",
+   "affixes": [],
+   "formation": "",
+   "gloss": "five",
+   "origin": {
+    "layer": "Latin",
+    "detail": "quinque 'five'",
+    "confidence": "high"
+   },
+   "social": "Here it means a five-dollar bill."
+  },
+  "su": {
+   "root": "su",
+   "affixes": [],
+   "formation": "",
+   "gloss": "your (respectful), his, her",
+   "origin": {
+    "layer": "Latin",
+    "detail": "suus 'his own'",
+    "confidence": "high"
+   },
+   "social": ""
+  },
+  "vuelto": {
+   "root": "vuelto",
+   "affixes": [],
+   "formation": "Participle of volver 'to return', used as a noun.",
+   "gloss": "change (money returned)",
+   "origin": {
+    "layer": "Latin",
+    "detail": "volvere 'to turn'",
+    "confidence": "high"
+   },
+   "social": "",
+   "variety": "Vuelto for 'change' is heard across much of Latin America. A Panamanian speaker should confirm how common it is here."
+  },
+  "mi": {
+   "root": "mi",
+   "affixes": [],
+   "formation": "",
+   "gloss": "my",
+   "origin": {
+    "layer": "Latin",
+    "detail": "meus 'my'",
+    "confidence": "high"
+   },
+   "social": ""
+  },
+  "amor": {
+   "root": "amor",
+   "affixes": [],
+   "formation": "",
+   "gloss": "love",
+   "origin": {
+    "layer": "Latin",
+    "detail": "amor 'love'",
+    "confidence": "high"
+   },
+   "social": "Mi amor is an everyday endearment from an older woman to a customer. It is not romantic."
+  },
+  "siéntese": {
+   "root": "sentar",
+   "affixes": [],
+   "formation": "Respectful command of sentarse 'to sit down' with se attached.",
+   "gloss": "sit down",
+   "origin": {
+    "layer": "Latin",
+    "detail": "sentare, from sedere 'to sit'",
+    "confidence": "medium"
+   },
+   "social": "Siéntese uses usted. The attached se is the reflexive: 'seat yourself'."
+  },
+  "que": {
+   "root": "que",
+   "affixes": [],
+   "formation": "",
+   "gloss": "because, that",
+   "origin": {
+    "layer": "Latin",
+    "detail": "quod 'that, because'",
+    "confidence": "high"
+   },
+   "social": "Here que gives the reason and sounds friendly: 'sit down, because I'll bring it'."
+  },
+  "ya": {
+   "root": "ya",
+   "affixes": [],
+   "formation": "",
+   "gloss": "already, right away",
+   "origin": {
+    "layer": "Latin",
+    "detail": "iam 'now'",
+    "confidence": "high"
+   },
+   "social": "Ya se lo llevo promises it is on its way, even if it takes a few minutes."
+  },
+  "se": {
+   "root": "se",
+   "affixes": [],
+   "formation": "Stands in for le before lo.",
+   "gloss": "to you",
+   "origin": {
+    "layer": "Latin",
+    "detail": "illi",
+    "confidence": "medium"
+   },
+   "social": "Le becomes se before lo: ya se lo llevo, not ya le lo llevo."
+  },
+  "lo": {
+   "root": "lo",
+   "affixes": [],
+   "formation": "",
+   "gloss": "it",
+   "origin": {
+    "layer": "Latin",
+    "detail": "illum 'that (one)'",
+    "confidence": "high"
+   },
+   "social": ""
+  },
+  "llevo": {
+   "root": "llevar",
+   "affixes": [],
+   "formation": "First person of llevar.",
+   "gloss": "I take, I bring",
+   "origin": {
+    "layer": "Latin",
+    "detail": "levare 'to lift'",
+    "confidence": "medium"
+   },
+   "social": ""
+  }
+ },
+ "curiosity": {
+  "title": "Pa', to', na': words that lose their ends",
+  "body": "This scene is written in standard spelling, but spoken Panamanian Spanish clips and softens it. Para often becomes pa', todo becomes to', nada becomes na'. Speakers across Latin America do this in fast, relaxed talk. In Panama it comes with another habit: the final -s of buenas, gracias and vamos is often weakened to an h-sound or dropped. The spelling hides both, and the phone's synthetic voice pronounces every s, so these habits are best heard from people. Recordings made in Teach mode are where to listen for them."
+ },
+ "target_roots": [
+  "para",
+  "sancocho",
+  "comer",
+  "llevar"
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "format": "comun-language-pack",
+ "version": 1,
+ "id": "es-pa",
+ "base": "es",
+ "variety": "pa",
+ "baseName": "Spanish",
+ "name": "Panamanian Spanish",
+ "shortName": "Panamanian",
+ "endonym": "Español panameño",
+ "contrastWith": "classroom Spanish and the Spanish of Mexico and Spain",
+ "glossLanguage": "English",
+ "voice": {
+  "locales": [
+   "es-PA",
+   "es-419",
+   "es-US",
+   "es-MX",
+   "es-CO",
+   "es-VE",
+   "es-CU",
+   "es"
+  ],
+  "fallback": "es-MX",
+  "test": "Buenos días, ¿cómo está?",
+  "nameHint": "español|spanish|castellano"
+ },
+ "asr": {
+  "whisper": "spanish",
+  "code": "es"
+ },
+ "learner": "An English-speaking adult who studied classroom Spanish and can read it, intermediate. He wants to hear how people actually talk and understand why: what is dropped or changed in speech, where words come from, and what each choice says about register and relationship.",
+ "theme": {
+  "accent": "#12766a",
+  "accent2": "#956500"
+ },
+ "rootNotes": "Give the dictionary form as root: the infinitive for verbs, the masculine singular for nouns and adjectives. For a diminutive or other derived form, give the base word as root and the ending in affixes. For a contracted spoken form (pa', to', na'), give the full form as root and say so. Most core words descend from Latin; name Arabic, Indigenous American, African and other layers only where there is solid evidence.",
+ "styleGuide": "SPANISH, ACROSS VARIETIES\n- Words are built from a root plus endings and affixes: verb endings that mark person, tense and mood; gender and number on nouns and adjectives; diminutives and augmentatives (-ito, -illo, -ón, -azo, -ísimo); prefixes (re-, des-, in-); -mente adverbs.\n- Clitic pronouns (me, te, se, lo, la, le, nos) attach before the verb or to the end of an infinitive or command, and se has several jobs.\n- Ser and estar both mean \"be\" and are chosen by what is said about the subject, not by how long it lasts.\n- Address is a choice: tú, usted, and in some regions vos, each with its own verb forms. Usted keeps distance or shows respect.\n- Spoken Spanish drops, merges and softens sounds; spelling mostly does not show it.\n\nVARIETY: PANAMANIAN SPANISH AS SPOKEN\n- Natural, everyday spoken Spanish as used in Panama, mostly in the capital and the central provinces. Not textbook formal, not text-message shorthand.\n- Spell in standard Spanish. Show only the most common clippings with an apostrophe (pa' for para, to' for todo, na' for nada), and only in relaxed speech. Do not spell out sound changes such as a weakened final -s, d-dropping or r and l swaps. Describe them in the \"variety\" field when a word shows them.\n- Address: write tuteo (tú with its usual verb forms) between peers, with children and from elders to younger people. Use usted with elders, strangers and in service talk. Do not use vos by default. Vos is heard in some western provinces; if a character uses it, say so in \"variety\".\n- Endearments are normal: mija/mijo, mi amor, mi vida, doña and don with a first name. Keep them realistic to the speaker's age and role.\n- Light local vocabulary is welcome only where you are confident it is Panamanian (for example fonda, tienda, doña, chao). Leave out slang you are unsure of. Never invent a regional word to make a scene sound local.\n- Settings are Panamanian: dollars and cents (and the balboa coin), the Metro de Panamá and buses, Casco Viejo, San Francisco, El Cangrejo, Calidonia, San Miguelito, the Cinta Costera, a fonda, a corner shop, the mercado de mariscos, a home in the interior (Las Tablas, Chitré, Santiago, David). Foods: sancocho, arroz con pollo, hojaldras, carimañolas, patacones, chicheme.\n- Contact with English is real (Canal Zone, the Caribbean coast, commerce). A loanword or an English switch is natural when it is common; say where it comes from.\n- AVOID Mexican and Peninsular forms and settings (ahorita, órale, chido, mande, vosotros, vale, coger meaning to take, ordenador, zumo) unless the scene is about the contrast.",
+ "originLayers": [
+  "Latin",
+  "Arabic",
+  "Greek",
+  "Germanic",
+  "French",
+  "Italian",
+  "Portuguese",
+  "English",
+  "Indigenous American",
+  "African",
+  "Other",
+  "Unknown"
+ ],
+ "ladder": [
+  {
+   "tier": "transactional",
+   "situations": [
+    "ordering lunch at a fonda",
+    "buying small things at a corner shop (tienda)",
+    "taking a taxi in Panama City",
+    "buying fish at the mercado de mariscos",
+    "asking the way to a Metro station",
+    "a pharmacy counter",
+    "buying fruit from a street vendor",
+    "paying a bus fare"
+   ]
+  },
+  {
+   "tier": "social",
+   "situations": [
+    "neighbours greeting each other on the street",
+    "coworkers at lunch",
+    "friends meeting at a plaza",
+    "parents waiting outside a school",
+    "two people on the Metro",
+    "friends watching a baseball game"
+   ]
+  },
+  {
+   "tier": "family and ceremony",
+   "situations": [
+    "a Sunday lunch at a grandmother's house",
+    "a phone call with an aunt",
+    "cooking for a birthday party",
+    "a family dinner where an elder asks about work",
+    "getting ready for Carnaval in Las Tablas",
+    "a visit to relatives in the interior"
+   ]
+  },
+  {
+   "tier": "extended talk",
+   "situations": [
+    "telling a friend about something that went wrong on the way to work",
+    "debating where to go for the weekend",
+    "explaining a decision to an older relative",
+    "friends arguing about the best sancocho",
+    "giving advice to a younger cousin"
+   ]
+  }
+ ],
+ "askStarters": [
+  "Why do Panamanians drop the s at the end of words?",
+  "When do people say tú, usted or vos in Panama?",
+  "Which words here came from English or Indigenous languages?",
+  "What do pa' and to' mean, and when are they used?"
+ ],
+ "vitality": "spoken",
+ "varieties": [],
+ "orthographies": [],
+ "sources": [
+  "speaker",
+  "learner",
+  "archive"
+ ],
+ "access": [
+  {
+   "id": "public",
+   "label": "Anyone"
+  },
+  {
+   "id": "community",
+   "label": "Community members"
+  },
+  {
+   "id": "restricted",
+   "label": "Stewards only"
+  }
+ ],
+ "defaultAccess": "community",
+ "seasonal": false,
+ "charter": {
+  "status": "model-generated",
+  "modelWritesLanguage": true,
+  "modelAnalyses": true,
+  "ask": true,
+  "authors": [
+   "Roberto de Roock"
+  ],
+  "review": "",
+  "orthography": "Standard Spanish spelling, with an apostrophe for common clippings such as pa' and to'",
+  "sharing": "Private for now. Contains no recordings of community speech.",
+  "notes": "Scenes and word analyses are written by a model, not by a Panamanian speaker. Slang is kept to a minimum on purpose. Origins carry a confidence label. A speaker must review this before it is used for teaching."
+ },
+ "samples": [
+  "scenes/sample-vecina.json",
+  "scenes/sample-fonda.json"
+ ],
+ "scenes": [],
+ "exported": "2026-12-19"
+}
