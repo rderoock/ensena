@@ -29,7 +29,7 @@ Start with the first. Move to a fork only if you need your own hosting, your own
 | Model-written scenes, word analyses, Ask | A model that handles the language, and the community's agreement in `charter` | They start off. The app shows only what speakers wrote. |
 | Letters phones lack | `orthographies[].chars` | No letter buttons. |
 | Translations | `glossLanguage`: the language learners read | Defaults to English. |
-| Colours | `theme.accent` and `theme.accent2` | The default green and ochre. |
+| Colours | `theme.accent` and `theme.accent2` | The app's navy, pale blue and coral. |
 
 Whether a model "handles" a language is for its speakers to judge. For many languages it does not, and the charter exists so that the answer is theirs.
 

@@ -30,7 +30,7 @@ export function newPack(id, name, { folder, gloss = "English", from } = {}) {
       name, shortName: "FILL IN: short name", endonym: "", contrastWith: "", glossLanguage: gloss,
       voice: { locales: [], test: "" },
       learner: "FILL IN: who the learners are and what they already know of the language.",
-      theme: { accent: "#12766a", accent2: "#956500" },
+      theme: { accent: "#a9c4ff", accent2: "#f0a07a" },
       rootNotes: "",
       styleGuide: "FILL IN: this variety as spoken\n- FILL IN: what is ordinary in speech here, and what a learner should not be taught as ordinary.\n- FILL IN: how elders, relatives and strangers are addressed.\n- FILL IN: places and things scenes may mention.",
       originLayers: ["Inherited", "Borrowed", "Other", "Unknown"],

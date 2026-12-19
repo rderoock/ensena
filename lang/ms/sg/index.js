@@ -11,7 +11,6 @@ export default {
   // What this variety is distinguished from. Drives the "In Singapore" layer on each word.
   contrastWith: "standard Malaysian Malay and Indonesian",
   voice: { locales: ["ms-SG", "ms-MY", "ms", "id-ID", "id"] },
-  theme: { accent: "#6a4bb0", accent2: "#1c7a58" },
   // The model writes the scenes and the analyses here, because commercial models handle Malay well.
   charter: { status: "model-generated", authors: ["Roberto de Roock"], orthography: "Rumi (Latin script), common spelling", sharing: "Public. Contains no recordings of community speech.", notes: "Scenes and word analyses are written by a model. Origins carry a confidence label. Not reviewed by speakers." },
   askStarters: [
